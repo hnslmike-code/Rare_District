@@ -1,0 +1,56 @@
+Act as an expert full-stack engineer and growth marketer. Build a production-grade web marketplace app called [APP NAME] for clothing brand owners and vendors to sell wears to shoppers in Nigeria, designed to also become an iOS app later (so build it API-first / mobile-friendly from day one).
+1. Tech Stack
+	•	Frontend: React + TypeScript, Tailwind CSS, React Router
+	•	Backend: Node.js + Express (REST API, fully decoupled from frontend so it can later power a React Native/iOS client)
+	•	Database: PostgreSQL (via Replit’s built-in Postgres or Neon)
+	•	Auth: JWT-based auth with hashed passwords (bcrypt); separate roles: shopper, vendor, admin
+	•	File/image storage: Replit Object Storage or Cloudinary for product photos
+	•	Payments: Paystack AND Flutterwave both integrated — shopper picks either at checkout
+	•	Hosting: Replit Deployments, with environment variables/secrets for all API keys
+2. Design Direction
+Emulate the Saks Fifth Avenue website: luxury minimalism, generous white space, large full-bleed editorial product photography, serif headline font paired with a clean sans-serif body font, muted neutral palette (black/white/cream/gold accents), subtle hover animations, sticky top nav with mega-menu style category dropdowns, and a polished, high-end checkout flow. Avoid generic “startup SaaS” UI patterns — this should feel premium and fashion-editorial, not like a template.
+3. User Roles & Flows
+Shopper
+	•	Sign up / log in (email + password, plus Google OAuth if feasible)
+	•	Browse by category, brand, price, size; search with filters
+	•	Product detail page (images, sizes, price, vendor name, reviews)
+	•	“Add to Wardrobe” = cart/wishlist hybrid: items saved to a personal Wardrobe page before purchase
+	•	Checkout: choose Paystack or Flutterwave, enter shipping info, apply coupon code
+	•	Order history + order tracking status
+	•	Referral dashboard: unique referral link/code, track referred signups and rewards earned
+	•	Social share buttons on products (“Share to earn”) that generate trackable share links tied to their account
+Vendor / Brand Owner
+	•	Self-service signup with business details (brand name, description, logo, bank details for payout)
+	•	Account starts in pending status — cannot list products until an admin approves them
+	•	Once approved: vendor dashboard to add/edit/delete product listings (photos, sizes, price, stock, category)
+	•	View their own sales, order fulfillment status, and payout history
+	•	See platform commission clearly itemized per sale
+Admin
+	•	Admin dashboard (separate protected route, admin role only)
+	•	Approve/reject pending vendor applications
+	•	View all vendors, products, orders, and platform-wide revenue/commission earned
+	•	Set global commission percentage (configurable, not hardcoded)
+	•	Create/manage sitewide coupon campaigns
+	•	Moderate/remove listings if needed
+4. Payments & Commission
+	•	Integrate both Paystack and Flutterwave APIs for checkout (test mode keys as placeholders in Secrets)
+	•	On successful payment: platform takes a configurable commission % (default 10%, adjustable by admin), remainder is attributed to the vendor’s payout balance
+	•	Store every transaction with: buyer, vendor, item, amount, commission taken, payment processor used, status
+	•	Build a simple payout ledger per vendor (manual payout marking by admin is fine for MVP — no need for automated bank transfers yet)
+5. Referral & Coupon Growth System
+	•	Every user gets a unique referral code on signup
+	•	When a new user signs up via a referral link, both the referrer and the new user receive a coupon (e.g. ₦1000 off or a %-off code) — make the reward values configurable by admin
+	•	Social share tracking: when a user shares a product link (with their embedded referral/share code) and it results in a signup or purchase, credit them a bonus/coupon
+	•	Coupon system: admin-creatable codes (fixed amount or % off, expiry date, usage limits) plus auto-generated referral/share reward codes
+	•	User-facing “My Rewards” page showing earned coupons, referral stats, and share stats
+6. Data Model (minimum tables)
+users (role, referral_code, referred_by), vendors (status: pending/approved/rejected, commission_rate override optional, payout_balance), products, product_images, orders, order_items, transactions, coupons, coupon_redemptions, referrals, wardrobe_items (saved/cart), reviews (optional stretch).
+7. Build This as a Full MVP in One Pass
+Implement all of the above together — auth for all 3 roles, vendor approval flow, product listings, wardrobe/cart, dual payment checkout, commission tracking, and the referral + coupon growth system — rather than a stripped-down version. Prioritize working end-to-end flows over exhaustive polish: it’s fine if admin tools are simple/table-based as long as every core flow (signup → vendor approval → listing → purchase → commission split → referral reward) actually works.
+8. Mobile-Readiness
+Structure the backend as a clean REST API (no server-rendered pages) so a future React Native or Swift iOS app can hit the same endpoints. Make the web frontend responsive/mobile-first so it also works well as a PWA in the meantime.
+9. Deliverables
+	•	Working Replit app with seeded demo data (a few demo vendors already approved, demo products, one demo coupon)
+	•	A .env.example / Secrets list of every API key needed (Paystack, Flutterwave, DB, JWT secret, Cloudinary if used)
+	•	Brief README explaining how to swap test payment keys for live keys before real launch
+Ask me clarifying questions to get a precise understanding before you build 
