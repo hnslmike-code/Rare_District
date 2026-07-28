@@ -18,3 +18,14 @@ expertMode = true
 [postMerge]
 path = "scripts/post-merge.sh"
 timeoutMs = 20000
+
+[userenv]
+
+[userenv.shared]
+FLUTTERWAVE_SECRET_KEY = "FLWSECK_TEST-placeholder-replace-with-real-key"
+FRONTEND_URL = "http://localhost:80"
+GOOGLE_CLIENT_ID = "placeholder-google-client-id"
+GOOGLE_CLIENT_SECRET = "placeholder-google-client-secret"
+JWT_SECRET = "rare-district-dev-secret-change-in-production"
+NODE_ENV = "development"
+PAYSTACK_SECRET_KEY = "sk_test_placeholder_replace_with_real_key"
